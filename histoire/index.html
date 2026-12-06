@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060708">
+<title>La pierre d’infamie de Corte</title>
+<meta name="description" content="Corte, 1765 : l’histoire de la pierre qui condamne Piscaino, l’assassin du général Gaffori.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+/* VOICE: documentaire de nuit, sobre et précis ; chaque chapitre tient en quelques lignes.
+   IDEA: un récit qui défile sur la pierre : la caméra se pose sur la ligne gravée dont parle chaque chapitre.
+   PICTURE: la dalle en plein écran derrière le texte, éclairée par une lampe qui suit la lecture.
+   COLOUR and TYPE: noir d'ardoise, lumière chaude, minium ; Instrument Serif pour les titres, Marcellus pour l'italien gravé, Instrument Sans pour le texte.
+   LAYOUT: récit défilant (texte à gauche, pierre à droite ; empilé sur téléphone), puis texte intégral, repères, contexte, sources. */
+:root{color-scheme:dark;--bg:#060708;--bg2:#0d1012;--ink:#f4f1ea;--body:#d9d5cc;--mute:#a1a6a9;--line:#ffffff1f;--warm:#f2dcb6;--acc:#ff6b47;--serif:'Instrument Serif',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--carve:'Marcellus',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{margin:0 0 1em}a{color:var(--warm)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+.q{font-family:var(--carve);text-transform:uppercase;letter-spacing:.06em;color:var(--warm);line-height:1.3}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(10px,env(safe-area-inset-top)) max(5vw,16px) 10px;background:linear-gradient(#060708d9,#06070800)}
+.brand{font-family:var(--serif);font-size:21px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.navl{display:flex;gap:6px;align-items:center}
+.navl a{font-size:14px;color:var(--mute);text-decoration:none;padding:10px 10px;white-space:nowrap}
+.navl a:hover{color:var(--ink)}
+.navl a.cta{color:#0b0c0d;background:var(--ink);border-radius:20px;padding:9px 16px;font-weight:600}
+@media(max-width:640px){.navl a:not(.cta){display:none}}
+</style>
+<nav class="nav" aria-label="Navigation">
+  <a class="brand" href="#top">La pierre d’infamie</a>
+  <div class="navl"><a href="#texte">Le texte</a><a href="#reperes">Repères</a><a href="#contexte">Contexte</a><a class="cta" href="../">L’expérience</a></div>
+</nav>
+
+<style>
+@property --x{syntax:'<percentage>';inherits:false;initial-value:50%}
+@property --y{syntax:'<percentage>';inherits:false;initial-value:50%}
+@property --rx{syntax:'<percentage>';inherits:false;initial-value:160%}
+@property --ry{syntax:'<percentage>';inherits:false;initial-value:140%}
+.scrolly{position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.bg{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(40px) brightness(.2) saturate(.7)}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1.6s cubic-bezier(.65,0,.25,1);will-change:transform}
+.cam img{display:block;width:100%;height:100%;filter:sepia(.22) contrast(1.1) brightness(1.04)}
+.lamp{position:absolute;inset:0;background:radial-gradient(ellipse var(--rx) var(--ry) at var(--x) var(--y),#06070800 0,#06070814 55%,#060708ee 100%);transition:--x 1.6s cubic-bezier(.65,0,.25,1),--y 1.6s cubic-bezier(.65,0,.25,1),--rx 1.6s cubic-bezier(.65,0,.25,1),--ry 1.6s cubic-bezier(.65,0,.25,1)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#060708f2 0,#060708b3 30%,#06070800 55%)}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:30;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.steps{position:relative;margin-top:-100svh;z-index:2}
+.step{min-height:100svh;display:flex;align-items:center;padding:90px max(5vw,20px)}
+.step:first-child{min-height:100svh}
+.panel{max-width:440px;opacity:.25;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.step.on .panel{opacity:1;transform:none}
+.num{font-size:13px;color:var(--warm);margin:0 0 12px;display:block}
+.panel h2{font-size:clamp(36px,4.4vw,52px);margin-bottom:16px}
+.panel .q{font-size:17px;margin:0 0 14px}
+.panel p{color:var(--body);font-size:17.5px}
+.hero h1{font-size:clamp(54px,7vw,96px);line-height:.95;margin:0 0 20px}
+.hero .lead{font-family:var(--serif);font-size:clamp(24px,2.6vw,30px);line-height:1.2;color:var(--ink);margin-bottom:26px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.b1,.b2{min-height:50px;padding:0 22px;border-radius:25px;display:inline-flex;align-items:center;font-weight:600;font-size:16px;text-decoration:none}
+.b1{background:var(--ink);color:#0b0c0d}.b2{color:var(--ink);background:#ffffff12;border:1px solid #ffffff2e}
+@media(max-width:820px){
+  .shade{background:linear-gradient(0deg,#060708 0,#060708e6 34%,#06070833 60%,#06070800 75%),linear-gradient(#060708aa,#06070800 14%)}
+  .step{align-items:flex-end;padding:90px 20px 9svh}
+  .panel{max-width:none;width:100%}
+  .panel p{font-size:16.5px}
+}
+</style>
+<div class="scrolly" id="top">
+  <div class="stage" id="stage">
+    <img class="bg" src="../plaque.jpg" alt="">
+    <div class="cam" id="cam"><img src="../plaque.jpg" alt="La pierre d’infamie de Corte, dalle gravée de 22 lignes en italien, avec un gibet dessiné en bas." width="720" height="1290"><div class="lamp" id="lamp"></div></div>
+    <div class="shade"></div>
+  </div>
+  <div class="steps" id="steps">
+    <section class="step hero" data-z="ALL"><div class="panel">
+      <span class="num">Corte · 1765</span>
+      <h1>Monument d’éternelle infamie</h1>
+      <p class="lead">La plupart des pierres gravées honorent un nom. Celle-ci en condamne un.</p>
+      <div class="btns"><a class="b1" href="../">Vivre l’expérience · 1 min 30</a><a class="b2" href="#c1">Lire l’histoire</a></div>
+    </div></section>
+  </div>
+</div>
+<div class="grain"></div>
+
+<style>
+.band{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line)}
+.kick{font-size:13px;color:var(--warm);margin:0 0 14px;display:block}
+.band h2{font-size:clamp(40px,5vw,64px);margin-bottom:28px;max-width:16ch}
+.txt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,88px);align-items:start}
+.lines{list-style:none;margin:0;padding:0;font-family:var(--carve);font-size:17px;line-height:1.9;letter-spacing:.04em;color:var(--warm);counter-reset:l}
+.lines li{counter-increment:l;display:grid;grid-template-columns:2.4em minmax(0,1fr)}
+.lines li::before{content:counter(l);font-family:var(--sans);font-size:12px;color:var(--mute);letter-spacing:0;padding-top:.35em}
+.tr{font-family:var(--serif);font-size:clamp(24px,2.5vw,32px);line-height:1.3;color:var(--ink);margin:0}
+.tr span{color:var(--mute)}
+details{margin-top:34px;border-top:1px solid var(--line);padding-top:6px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--ink)}
+.notes{padding-left:1.1em;color:var(--body);font-size:16px}.notes li{margin-bottom:8px}.notes em{font-family:var(--carve);font-style:normal;color:var(--warm)}
+@media(max-width:820px){.txt{grid-template-columns:minmax(0,1fr)}.lines{font-size:15.5px}}
+</style>
+<section class="band" id="texte"><div class="wrap">
+  <span class="kick">Le texte intégral</span>
+  <h2>Vingt-deux lignes, un jugement</h2>
+  <div class="txt">
+    <ol class="lines" id="lines" aria-label="Transcription ligne à ligne"></ol>
+    <div>
+      <p class="tr">« Ici se trouvait la maison de Giambattista, dit Piscaino, qui, corrompu par l’argent des Génois, le 2 octobre 1753, assassina le seigneur Gian Pietro Gaffori, Général du Royaume, Protecteur et Père de la Patrie. C’est pourquoi la Nation, réunie en assemblée générale, ordonna qu’une pierre fût posée sur un pilier du gibet dressé en ce lieu ; gibet ensuite démonté, car il se trouvait trop près du Palais public. À sa place, on a dressé cette colonne, monument d’éternelle infamie pour le traître. <span>1765.</span> »</p>
+      <details>
+        <summary>Notes de lecture</summary>
+        <ul class="notes">
+          <li><em>DANARO</em> : forme ancienne de <i>denaro</i>, l’argent. <em>DE GENOVESI</em> : « des Génois ».</li>
+          <li><em>SIG.r GIO.</em> : <i>Signor Giovanni</i> ; Gio. Pietro, c’est Gian Pietro.</li>
+          <li><em>PADRIA</em> : <i>patria</i>, écrite comme on la prononçait en Corse.</li>
+          <li><em>INALZATE</em> : forme ancienne d’<i>innalzate</i>, « dressées ». <em>PUBLICO</em> : un seul b, graphie de l’époque.</li>
+          <li><em>RIMOSSE</em> s’accorde avec <em>FORCHE</em> : c’est le gibet qu’on a retiré, pas la pierre.</li>
+          <li>Ligne 4 : le dernier chiffre de 1753 est rogné. Ligne 14 : <em>LUOGO</em>, lettres usées. Ligne 20 : début effacé, on lit <em>A MONUMENTO</em>.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,20px);padding:4px max(5vw,20px) 18px;scrollbar-width:thin}
+.rail article{flex:0 0 min(300px,78vw);scroll-snap-align:start;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px 22px 24px;min-height:220px}
+.rail .y{font-family:var(--serif);font-size:48px;line-height:1;color:var(--ink);display:block;margin-bottom:14px;white-space:nowrap}
+.rail .y small{font-size:22px;color:var(--mute)}
+.rail p{color:var(--body);font-size:16px;margin:0}
+.rail article.key{background:#1a1310;border-color:#ff6b4740}.rail article.key .y{color:var(--acc)}
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.rbtn{display:flex;gap:8px;margin-bottom:28px}
+.rbtn button{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff2e;background:#ffffff0d;color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<section class="band" id="reperes">
+  <div class="wrap rhead"><div><span class="kick">Repères</span><h2>De la révolte à la pierre</h2></div>
+    <div class="rbtn"><button type="button" id="rPrev" aria-label="Repères précédents">←</button><button type="button" id="rNext" aria-label="Repères suivants">→</button></div></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Chronologie"></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,88px)}
+.two h3{font-size:clamp(30px,3vw,38px);margin:0 0 16px}
+.two p{color:var(--body)}
+.pull{font-family:var(--serif);font-size:clamp(34px,4.4vw,56px);line-height:1.05;color:var(--warm);margin:clamp(40px,6vw,80px) 0 0;max-width:20ch}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contexte"><div class="wrap">
+  <span class="kick">Contexte</span>
+  <h2>Une peine ancienne, une version officielle</h2>
+  <div class="two">
+    <div><h3>Effacer, puis afficher</h3>
+      <p>Raser la maison d’un criminel, interdire de la reconstruire, dresser à la place une colonne « infâme » portant le récit du crime : la pratique existe dans l’Italie d’Ancien Régime. À Milan, en 1630, en pleine peste, la maison du barbier Gian Giacomo Mora, accusé d’avoir répandu la maladie, est rasée et une colonne infâme dressée à sa place. Abattue en 1778, sa plaque est aujourd’hui au château des Sforza ; Manzoni en a tiré un livre, car les condamnés étaient innocents.</p>
+      <p>À Corte, la Nation reprend ce langage pour un usage nouveau : le coupable est hors d’atteinte, c’est donc sa mémoire qu’on condamne. Une peine infamante ne touche pas le corps, elle touche le nom.</p></div>
+    <div><h3>Ce que la pierre ne dit pas</h3>
+      <p>La pierre donne une version nette : un traître, l’or génois, un père de la patrie. Les archives, étudiées par l’historien Carlo Bitossi, sont plus troubles. Les meurtriers étaient aussi des ennemis personnels de Gaffori, dans une ville où les rivalités de familles pesaient lourd.</p>
+      <p>Le commissaire génois Grimaldi avait été approché par un homme qui proposait d’organiser le meurtre ; il a ensuite protégé les fugitifs, et Gênes les a entretenus. Pour Bitossi, il n’en fut pourtant pas l’instigateur direct. En 1765, l’État de Paoli avait besoin de martyrs autant que de lois.</p></div>
+  </div>
+  <p class="pull">Assassinat politique ou vendetta ? Sans doute un peu des deux.</p>
+</div></section>
+
+<style>
+.see{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.see article{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px}
+.see h3{font-size:28px;margin:0 0 10px}.see p{color:var(--body);font-size:16px;margin:0}
+.go{margin-top:clamp(56px,8vw,96px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:clamp(28px,4vw,44px);border-radius:22px;background:radial-gradient(ellipse at 80% 0,#3a2a1c,#120e0b 70%);border:1px solid #f2dcb633}
+.go h3{font-size:clamp(32px,4vw,48px);margin:0;max-width:18ch}
+@media(max-width:820px){.see{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="corte"><div class="wrap">
+  <span class="kick">À Corte</span>
+  <h2>Sur les traces de l’affaire</h2>
+  <div class="see">
+    <article><h3>Place Gaffory</h3><p>La statue du général, inaugurée en 1900, devant sa maison natale ; la façade garde les traces des balles du siège de 1750. Un bas-relief montre sa femme, Faustina, menaçant de faire sauter la poudre plutôt que de se rendre.</p></article>
+    <article><h3>Palazzu Naziunale</h3><p>Siège du gouvernement de Paoli : c’est le « palais public » dont le gibet était trop proche. Il accueille aujourd’hui des locaux de l’Université de Corse.</p></article>
+    <article><h3>La citadelle</h3><p>Prise aux Génois par Gaffori en 1746, elle abrite aujourd’hui le Musée de la Corse.</p></article>
+  </div>
+  <div class="go"><h3>Maintenant, allez la voir de près.</h3><a class="b1" href="../">Vivre l’expérience · 1 min 30</a></div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:56px 0 calc(56px + env(safe-area-inset-bottom));color:var(--mute);font-size:15px}
+footer h2{font-size:28px;color:var(--ink);margin-bottom:16px}
+footer ul{padding-left:1.1em;max-width:80ch}footer li{margin-bottom:8px}
+</style>
+<footer id="sources"><div class="wrap">
+  <h2>Sources</h2>
+  <ul>
+    <li>Carlo Bitossi, « <a href="https://sfera.unife.it/retrieve/e309ade4-aa1c-3969-e053-3a05fe0a2c94/2019.Bitossi.pdf">Assassinio politico o vendetta? La morte di Gian Pietro Gaffori e la rivoluzione corsa (1753)</a> », 2019.</li>
+    <li>Ville de Corte, <a href="https://mairie-corte.fr/catalog_repository/uploads/7/Patrimoine_definitif2020.pdf">Corti – Storia è Patrimoniu</a>, 2020.</li>
+    <li><a href="https://it.wikipedia.org/wiki/Storia_della_colonna_infame">Storia della colonna infame</a> (Wikipedia, en italien).</li>
+    <li><a href="https://www.universita.corsica/fr/">Université de Corse Pasquale Paoli</a>, fondée en 1765.</li>
+  </ul>
+  <p>Transcription et traduction établies d’après la photographie de la pierre.</p>
+</div></footer>
+
+<script>
+{
+const W=720,H=1290,L=n=>45+(n-1)*52.9;
+const $=id=>document.getElementById(id);
+const CH=[
+ {z:[1,2,15,715],t:"Ici était une maison",q:"Qui era la casa di Giambattista detto Piscaino",p:"« Ici était la maison de Giambattista, dit Piscaino. » Ni stèle ni hommage : c’est une pierre d’infamie, une peine publique gravée pour durer plus longtemps que le coupable. Elle a été posée à Corte, à l’endroit même où se dressait sa maison."},
+ {z:[4,7,20,715],t:"Un chef abattu",q:"Il dì 2 ottobre 1753 assassinò il Sig.r Gio. Pietro Gafforio",p:"Dans l’après-midi du 2 octobre 1753, Gian Pietro Gaffori est abattu près de chez lui, à Corte. Médecin, ancien secrétaire du roi Théodore, il avait été acclamé général de la Nation en 1746 : le premier à porter ce titre. Parmi les tireurs, Giambattista Romei, dit Piscaino."},
+ {z:[6,8,20,715],t:"Père de la patrie",q:"Generale del Regno, protettore e padre della padria",p:"La pierre donne à la victime tous ses titres. Et une faute qui n’en est pas une : « padria » pour patria, la patrie écrite comme on la prononçait en Corse."},
+ {z:[3,4,20,715],t:"L’argent de Gênes",q:"Corrotto dal danaro de Genovesi",p:"Le meurtrier, accuse la pierre, était « corrompu par l’argent des Génois ». Les assassins se réfugient à Calvi, place forte génoise, puis à Sarzana, où Gênes leur verse une pension. En 1762, Piscaino sert comme enseigne dans les troupes génoises. Il ne fut jamais jugé."},
+ {z:[5,5,20,715],t:"Un frère, un pistolet",q:"",p:"Près du corps, on retrouve le pistolet d’Anton Francesco, le propre frère du général. Arrêté, il est tué dans la prison du château de Corte dans la nuit du 24 au 25 octobre, sur l’ordre de Mario Emanuele Matra, beau-frère de Gaffori. Des notables avaient réclamé un vrai procès."},
+ {z:[9,14,20,715],t:"La sentence de la Nation",q:"La Nazione in una generale assemblea ordinò",p:"La maison de Piscaino est détruite. L’assemblée de la Nation fait dresser à sa place un gibet, et fixer une première plaque sur l’un de ses piliers."},
+ {z:[14,19,20,715],t:"Trop près du palais",q:"Per la troppa vicinanza al publico palazzo",p:"Le gibet se dresse trop près du palais public, siège du gouvernement. Il est démonté. En 1765, au temps de Pascal Paoli, une colonne le remplace : c’est elle qui portait cette pierre."},
+ {z:"GIBET",t:"Un gibet pour un absent",q:"",p:"Sous la date, le graveur a tracé deux montants, une traverse, deux échelles et une silhouette. Le coupable avait fui : la pierre le pend en image. C’est une exécution en effigie."},
+ {z:[22,22,40,700],t:"17 · RE · 65",q:"",p:"Faute de place, la fin du mot traditore, le traître, a glissé sur la dernière ligne, entre les deux moitiés de la date : 1765."},
+ {z:[20,21,20,715],t:"Éternelle infamie",q:"Monumento di eterna infamia per il traditore",p:"La peine n’était pas de mourir, mais d’être lu. Chaque visiteur qui lit ce nom prolonge la sentence."}
+];
+const LINES=["QUI ERA LA CASA DI GIAMBAT-","TISTA DETTO PISCAINO, CHE","CORROTTO DAL DANARO DE","GENOVESI IL DÌ 2 OTTOBRE 1753","ASSASSINÒ IL SIG.r GIO. PIETRO","GAFFORIO GENERALE DEL RE-","GNO, PROTETTORE E PADRE","DELLA PADRIA. E PERÒ","LA NAZIONE IN UNA GENERA-","LE ASSEMBLEA ORDINÒ CHE","FOSSE POSTA UNA LAPI-","DE SOPRA UN PILASTRO","DELLE FORCHE INALZATE","IN QUESTO LUOGO E DI-","POI RIMOSSE PER LA TROP-","PA VICINANZA AL PUBLI-","CO PALAZZO ED IN VE-","CE SI È SOSTITUITA","QUESTA COLONNA","A MONUMENTO DI ETERNA","INFAMIA PER IL TRADITO-","17 · RE · 65"];
+const YEARS=[["1704","Naissance de Gian Pietro Gaffori à Corte."],["1729","Début de la révolte corse contre la République de Gênes."],["1736","Théodore de Neuhoff, roi de Corse ; Gaffori devient son secrétaire."],["1745","Gaffori nommé protecteur de la Nation, à la consulta d’Orezza."],["1746","Acclamé général de la Nation ; il prend la citadelle de Corte."],["1750","Siège de la maison Gaffori, défendue par sa femme Faustina."],["1753","2 octobre : Gaffori est assassiné. Piscaino s’enfuit chez les Génois.",1],["1753","24–25 octobre : Anton Francesco, son frère, est tué en prison."],["1755","Pascal Paoli, général de la Nation ; Corte devient capitale."],["1762","Piscaino sert comme enseigne dans les troupes génoises."],["1765","La colonne et cette pierre d’infamie ; fondation de l’université.",1],["1769","Défaite de Ponte-Novo : la Corse passe à la France."]];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("steps").insertAdjacentHTML("beforeend",CH.map((c,i)=>`<section class="step" id="c${i+1}" data-z='${JSON.stringify(c.z)}'><div class="panel"><span class="num">${String(i+1).padStart(2,"0")} / ${CH.length}</span><h2>${esc(c.t)}</h2>${c.q?`<p class="q">${esc(c.q)}</p>`:""}<p>${esc(c.p)}</p></div></section>`).join(""));
+$("lines").innerHTML=LINES.map(l=>`<li>${esc(l)}</li>`).join("");
+$("rail").innerHTML=YEARS.map(([y,t,k])=>`<article class="${k?"key":""}"><span class="y">${y}</span><p>${esc(t)}</p></article>`).join("");
+const rail=$("rail"),stepBy=d=>{try{rail.scrollBy({left:d*Math.min(320,rail.clientWidth*.8),behavior:"smooth"})}catch(e){rail.scrollLeft+=d*300}};
+$("rPrev").onclick=()=>stepBy(-1);$("rNext").onclick=()=>stepBy(1);
+rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();stepBy(1)}else if(e.key==="ArrowLeft"){e.preventDefault();stepBy(-1)}});
+const cam=$("cam"),lamp=$("lamp"),stage=$("stage");
+const ALLZ={all:1,x:50,y:50,w:100,h:100};
+const zoneOf=z=>{if(z==="ALL")return ALLZ;if(z==="GIBET")return{x:335/W*100,y:1226/H*100,w:430/W*100,h:170/H*100};const[a,b,x1,x2]=z;return{x:(x1+x2)/2/W*100,y:(L(a)+L(b))/2/H*100,w:(x2-x1+60)/W*100,h:(L(b)-L(a)+92)/H*100}};
+let cur=ALLZ;
+function frame(z){cur=z;const vw=stage.clientWidth,vh=stage.clientHeight,narrow=vw<=820;
+  const k=narrow?Math.max(vw/W,vh/H):Math.min(vw/W,vh/H)*.96,bw=W*k,bh=H*k;
+  cam.style.width=bw+"px";cam.style.height=bh+"px";
+  let s=1,tx=narrow?vw/2:vw*.68,ty=vh/2;
+  if(!z.all){const zw=z.w/100*bw,zh=z.h/100*bh,aw=narrow?vw:vw*.56,ah=narrow?vh*.46:vh*.7;
+    s=Math.min(aw*.92/zw,ah*.9/zh,1/(.72*k));s=Math.max(s,narrow?1.12:1);ty=narrow?vh*.27:vh*.5}
+  let X=tx-z.x/100*bw*s,Y=ty-z.y/100*bh*s;const sw=bw*s,sh=bh*s;
+  if(narrow)X=sw>vw?Math.min(0,Math.max(vw-sw,X)):(vw-sw)/2;
+  if(sh>vh){Y=Math.min(vh*.1,Y);Y=Math.max(vh*(narrow?.5:.9)-sh,Y)}else if(z.all)Y=(vh-sh)/2;
+  cam.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) scale(${s.toFixed(3)})`;
+  const st=lamp.style;st.setProperty("--x",z.x+"%");st.setProperty("--y",z.y+"%");st.setProperty("--rx",(z.all?160:z.w*.78)+"%");st.setProperty("--ry",(z.all?140:z.h*.95)+"%")}
+const steps=[...document.querySelectorAll(".step")];
+const pick=el=>{steps.forEach(s=>s.classList.toggle("on",s===el));let z="ALL";try{z=JSON.parse(el.dataset.z.startsWith("[")?el.dataset.z:JSON.stringify(el.dataset.z.replace(/"/g,"")))}catch(e){}frame(zoneOf(z))};
+if("IntersectionObserver" in window){const stepObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)pick(e.target)})},{rootMargin:"-45% 0px -45% 0px"});steps.forEach(s=>stepObs.observe(s))}else steps.forEach(s=>s.classList.add("on"));
+pick(steps[0]);
+addEventListener("resize",()=>frame(cur));
+}
+</script>
+</body>
+</html>
